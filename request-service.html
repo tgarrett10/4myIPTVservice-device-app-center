@@ -173,7 +173,6 @@ textarea{min-height:110px;resize:vertical}
   font-size:.82rem;
 }
 </style>
-<script src="holiday-transition.js" defer></script>
 </head>
 <body>
 <div class="wrap">
@@ -183,7 +182,7 @@ textarea{min-height:110px;resize:vertical}
     <h1>Request Service</h1>
     <div class="tagline">Stream More • Pay Less • Watch Anywhere</div>
     <div class="sub">
-      Choose what you need below. Holiday special bundles include Onn HD for $140 (regular $160 starting December 16) and Onn 4K for $150 (regular $170 starting December 16). Onn 4K Plus is $170 for the holiday (regular $190 starting December 16), with limited availability. Service only is $100 for one year through December 15 (regular $120 starting December 16). No payment is collected on this form.
+      Choose what you need below. Regular bundles include Onn HD for $160, Onn 4K for $170, and Onn 4K Plus for $190. Contact us to confirm availability. No payment is collected on this form.
     </div>
   </div>
 
@@ -229,13 +228,14 @@ textarea{min-height:110px;resize:vertical}
           <label for="serviceType">What Do You Need?</label>
           <select id="serviceType" name="serviceType" required>
             <option value="">Select one option</option>
-            <option value="Holiday Streaming Special - Onn HD Device + 1 Year IPTV Service - $140">Onn HD Bundle · $140 · Plug &amp; Play</option>
-            <option value="Holiday Streaming Special - Onn 4K Device + 1 Year IPTV Service - $150">Onn 4K Bundle · $150 · Recommended</option>
-            <option value="Holiday Streaming Special - Onn 4K Plus Device + 1 Year IPTV Service - $170">Onn 4K Plus Bundle · $170 · Very Limited Stock</option>
-            <option value="Onn 4K Pro Premium Bundle - 1 Year IPTV Service - $220">Onn 4K Pro Premium · $220 · Regular Price · Very Limited Availability</option>
-            <option value="Google TV Streamer 4K Bundle - Device Setup + 1 Year IPTV Service - $240">Google TV Streamer Bundle · $240</option>
+            <option value="Standard Streaming - Onn HD Device + 1 Year IPTV Service - $160">Onn HD Bundle · $160 · Plug &amp; Play</option>
+            <option value="Standard Streaming - Onn 4K Device + 1 Year IPTV Service - $170">Onn 4K Bundle · $170 · Recommended</option>
+            <option value="Standard Streaming - Onn 4K Plus Device + 1 Year IPTV Service - $190">Onn 4K Plus Bundle · $190 · Very Limited Availability</option>
+            <option value="Onn 4K Pro Premium Bundle - 1 Year IPTV Service - $220">Onn 4K Pro Premium · $220 · Very Limited Availability</option>
+            <option value="Google TV Streamer 4K Bundle - Device Setup + 1 Year IPTV Service - $260">Google TV Streamer Bundle · $260</option>
             <option value="NVIDIA Shield TV Pro Special-Order Bundle - Device Setup + 1 Year IPTV Service - $380 - PREPAYMENT REQUIRED">NVIDIA Shield · $380 · Prepayment Required</option>
-            <option value="Limited-Time Service Only - 1 Year IPTV Service - $100 - Customer Has Compatible Android 14 Device">Service Only · 1 Year · $100</option>
+            <option value="Limited-Time Service Only - 1 Year IPTV Service - $120 - Customer Has Compatible Android 14 Device">Service Only · 1 Year · $120</option>
+            <option value="Service Only - 6 Months IPTV Service - $72">Service Only · 6 Months · $72 ($12/mo)</option>
             <option value="48-Hour Free Trial Request">48-Hour Free Trial</option>
             <option value="Renewal or Existing Customer Help">Renewal / Existing Customer</option>
             <option value="Not Sure - Help Me Choose">Help Me Choose</option>
@@ -249,10 +249,11 @@ textarea{min-height:110px;resize:vertical}
             <label for="serviceTerm">Service Term</label>
             <select id="serviceTerm" name="serviceTerm">
               <option value="1 Year - Standard Bundle Pricing" selected>1 Year</option>
-              <option value="2 Years - Add Second Year for $75 - Save $25">2 Years · Add $75 · Save $25</option>
+              <option value="6 Months - Service Only - $72">6 Months · Service Only</option>
+              <option value="2 Years - Add Second Year for $100 - Standard second-year price">2 Years · Add $100 · Standard second-year price</option>
               <option value="Not Applicable - Trial, Support, or Renewal">Not Applicable</option>
             </select>
-            <div class="note">The discounted second year is available with any new device bundle.</div>
+            <div class="note">The second year is available with any new device bundle.</div>
           </div>
 
           <div class="field">
@@ -346,8 +347,7 @@ textarea{min-height:110px;resize:vertical}
 
   <div class="footer-strip">
     <strong>4MyIPTV Service • Request Service</strong>
-    <div style="text-align:center;margin:12px 0"><a href="parts-accessories.html">Need a replacement remote or Ethernet adapter? View Parts &amp; Accessories</a></div>
-    <div class="version">Version 2.3 • Holiday Streaming Offers • Updated November 8, 2026</div>
+    <div class="version">Version 2.3 • Standard Streaming Offers • Updated November 8, 2026</div>
   </div>
 </div>
 
@@ -361,22 +361,26 @@ const quoteAcknowledgement = document.getElementById("quoteAcknowledgement");
 const submitButton = document.getElementById("submitButton");
 const successMessage = document.getElementById("successMessage");
 const errorMessage = document.getElementById("errorMessage");
-const FIRESTICK_UPGRADE_VALUE = "Holiday Streaming Special - Onn HD Device + 1 Year IPTV Service - $140";
-const FOUR_K_BUNDLE_VALUE = "Holiday Streaming Special - Onn 4K Device + 1 Year IPTV Service - $150";
-const FOUR_K_PLUS_BUNDLE_VALUE = "Holiday Streaming Special - Onn 4K Plus Device + 1 Year IPTV Service - $170";
-const GOOGLE_STREAMER_VALUE = "Google TV Streamer 4K Bundle - Device Setup + 1 Year IPTV Service - $240";
+const FIRESTICK_UPGRADE_VALUE = "Standard Streaming - Onn HD Device + 1 Year IPTV Service - $160";
+const FOUR_K_BUNDLE_VALUE = "Standard Streaming - Onn 4K Device + 1 Year IPTV Service - $170";
+const FOUR_K_PLUS_BUNDLE_VALUE = "Standard Streaming - Onn 4K Plus Device + 1 Year IPTV Service - $190";
+const PRO_VALUE = "Onn 4K Pro Premium Bundle - 1 Year IPTV Service - $220";
+const SIX_MONTH_VALUE = "Service Only - 6 Months IPTV Service - $72";
+const GOOGLE_STREAMER_VALUE = "Google TV Streamer 4K Bundle - Device Setup + 1 Year IPTV Service - $260";
 const NVIDIA_SHIELD_VALUE = "NVIDIA Shield TV Pro Special-Order Bundle - Device Setup + 1 Year IPTV Service - $380 - PREPAYMENT REQUIRED";
-const LIMITED_TIME_SERVICE_ONLY_VALUE = "Limited-Time Service Only - 1 Year IPTV Service - $100 - Customer Has Compatible Android 14 Device";
+const LIMITED_TIME_SERVICE_ONLY_VALUE = "Limited-Time Service Only - 1 Year IPTV Service - $120 - Customer Has Compatible Android 14 Device";
 const FREE_TRIAL_VALUE = "48-Hour Free Trial Request";
-const FIRESTICK_UPGRADE_PLAN_VALUE = "Holiday Streaming - Onn HD Device + 1 Year IPTV Service - $140";
-const FOUR_K_BUNDLE_PLAN_VALUE = "Holiday Streaming - Onn 4K Device + 1 Year IPTV Service - $150";
-const FOUR_K_PLUS_BUNDLE_PLAN_VALUE = "Holiday Streaming - Onn 4K Plus Device + 1 Year IPTV Service - $170";
-const GOOGLE_STREAMER_PLAN_VALUE = "Google TV Streamer 4K Bundle - Device Setup + 1 Year IPTV Service - $240";
+const FIRESTICK_UPGRADE_PLAN_VALUE = "Standard Streaming - Onn HD Device + 1 Year IPTV Service - $160";
+const FOUR_K_BUNDLE_PLAN_VALUE = "Standard Streaming - Onn 4K Device + 1 Year IPTV Service - $170";
+const FOUR_K_PLUS_BUNDLE_PLAN_VALUE = "Standard Streaming - Onn 4K Plus Device + 1 Year IPTV Service - $190";
+const PRO_PLAN_VALUE = "Onn 4K Pro Premium Bundle - 1 Year IPTV Service - $220";
+const SIX_MONTH_PLAN_VALUE = "Service Only - 6 Months IPTV Service - $72";
+const GOOGLE_STREAMER_PLAN_VALUE = "Google TV Streamer 4K Bundle - Device Setup + 1 Year IPTV Service - $260";
 const NVIDIA_SHIELD_PLAN_VALUE = "NVIDIA Shield TV Pro Special-Order Bundle - Device Setup + 1 Year IPTV Service - $380 - PREPAYMENT REQUIRED";
-const LIMITED_TIME_SERVICE_ONLY_PLAN_VALUE = "Limited-Time Service Only - 1 Year IPTV Service - $100";
+const LIMITED_TIME_SERVICE_ONLY_PLAN_VALUE = "Limited-Time Service Only - 1 Year IPTV Service - $120";
 const FREE_TRIAL_PLAN_VALUE = "48-Hour Free Trial - Free";
 const LIMITED_TIME_SERVICE_ONLY_SOURCE = "Limited-Time Service Only Offer";
-const FALL_SPECIAL_SOURCE = "Holiday Streaming Special";
+const FALL_SPECIAL_SOURCE = "Standard Streaming";
 const FREE_TRIAL_SOURCE = "48-Hour Free Trial";
 const LIMITED_TIME_SERVICE_ONLY_QUERY = "limited-time-service-only";
 const FALL_SPECIAL_QUERY = "strike-into-fall";
@@ -386,16 +390,18 @@ const FOUR_K_BUNDLE_QUERY = "4k-streaming-bundle";
 const FOUR_K_PLUS_BUNDLE_QUERY = "4k-plus-upgrade-bundle";
 const FREE_TRIAL_QUERY = "48-hour-trial";
 const BUNDLE_OPTIONS = {
-  [FIRESTICK_UPGRADE_VALUE]: { plan: FIRESTICK_UPGRADE_PLAN_VALUE, device: "Onn HD Streaming Device - Holiday Streaming - $140 - PLUG AND PLAY" },
-  [FOUR_K_BUNDLE_VALUE]: { plan: FOUR_K_BUNDLE_PLAN_VALUE, device: "Onn 4K Streaming Device - Holiday Streaming - $150 - IN STOCK" },
-  [FOUR_K_PLUS_BUNDLE_VALUE]: { plan: FOUR_K_PLUS_BUNDLE_PLAN_VALUE, device: "Onn 4K Plus Streaming Device - Holiday Streaming - $170" },
-  [GOOGLE_STREAMER_VALUE]: { plan: GOOGLE_STREAMER_PLAN_VALUE, device: "Google TV Streamer 4K Bundle - $240" },
+  [FIRESTICK_UPGRADE_VALUE]: { plan: FIRESTICK_UPGRADE_PLAN_VALUE, device: "Onn HD Streaming Device - Standard Streaming - $160 - PLUG AND PLAY" },
+  [FOUR_K_BUNDLE_VALUE]: { plan: FOUR_K_BUNDLE_PLAN_VALUE, device: "Onn 4K Streaming Device - Standard Streaming - $170 - IN STOCK" },
+  [FOUR_K_PLUS_BUNDLE_VALUE]: { plan: FOUR_K_PLUS_BUNDLE_PLAN_VALUE, device: "Onn 4K Plus Streaming Device - Standard Streaming - $190" },
+  [PRO_VALUE]: { plan: PRO_PLAN_VALUE, device: "Onn 4K Pro Premium - $220 - Very Limited Availability" },
+  [GOOGLE_STREAMER_VALUE]: { plan: GOOGLE_STREAMER_PLAN_VALUE, device: "Google TV Streamer 4K Bundle - $260" },
   [NVIDIA_SHIELD_VALUE]: { plan: NVIDIA_SHIELD_PLAN_VALUE, device: "NVIDIA Shield TV Pro Special-Order Bundle - $380 - FULL PREPAYMENT REQUIRED" }
 };
 const BUNDLE_PLAN_VALUES = [
   FIRESTICK_UPGRADE_PLAN_VALUE,
   FOUR_K_BUNDLE_PLAN_VALUE,
   FOUR_K_PLUS_BUNDLE_PLAN_VALUE,
+  PRO_PLAN_VALUE,
   GOOGLE_STREAMER_PLAN_VALUE,
   NVIDIA_SHIELD_PLAN_VALUE
 ];
@@ -426,7 +432,7 @@ function getCampaignSource() {
   const promoParam = params.get("promo");
   const planInterest = document.getElementById("planInterest").value;
   const bundleSelected = isBundleValue(serviceType.value) || isBundlePlanValue(planInterest);
-  const serviceOnlySelected = serviceType.value === LIMITED_TIME_SERVICE_ONLY_VALUE || planInterest === LIMITED_TIME_SERVICE_ONLY_PLAN_VALUE;
+  const serviceOnlySelected = serviceType.value === LIMITED_TIME_SERVICE_ONLY_VALUE || planInterest === LIMITED_TIME_SERVICE_ONLY_PLAN_VALUE || serviceType.value === SIX_MONTH_VALUE || planInterest === SIX_MONTH_PLAN_VALUE;
   const trialSelected = serviceType.value === FREE_TRIAL_VALUE || planInterest === FREE_TRIAL_PLAN_VALUE;
   if (promoParam === FREE_TRIAL_QUERY || trialSelected) return FREE_TRIAL_SOURCE;
   if (promoParam === LIMITED_TIME_SERVICE_ONLY_QUERY || serviceOnlySelected) return LIMITED_TIME_SERVICE_ONLY_SOURCE;
@@ -445,7 +451,10 @@ function syncBundleSelections() {
 
   preferredDevice.value = "";
 
-  if (serviceType.value === LIMITED_TIME_SERVICE_ONLY_VALUE) {
+  if (serviceType.value === SIX_MONTH_VALUE) {
+    document.getElementById("planInterest").value = SIX_MONTH_PLAN_VALUE;
+    serviceTerm.value = "6 Months - Service Only - $72";
+  } else if (serviceType.value === LIMITED_TIME_SERVICE_ONLY_VALUE) {
     document.getElementById("planInterest").value = LIMITED_TIME_SERVICE_ONLY_PLAN_VALUE;
     serviceTerm.value = "1 Year - Standard Bundle Pricing";
   } else if (serviceType.value === FREE_TRIAL_VALUE) {
@@ -509,7 +518,7 @@ function applyPromoFromUrl() {
   }
 
   if (params.get("term") === "2-year") {
-    serviceTerm.value = "2 Years - Add Second Year for $75 - Save $25";
+    serviceTerm.value = "2 Years - Add Second Year for $100 - Standard second-year price";
   }
 }
 
@@ -685,5 +694,5 @@ form.addEventListener("submit", async function (event) {
 </script>
 <!-- CUSTOMER ANALYTICS EVENT TRACKING END -->
 
-</body>
+<div style="max-width:1080px;margin:20px auto;padding:18px;background:#153649;color:white">Regular pricing is in effect from December 16, 2026. Existing prepaid subscriptions keep their purchased term. Contact Tim to confirm availability and your final quote.</div></body>
 </html>
